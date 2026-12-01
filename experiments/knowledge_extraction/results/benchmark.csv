@@ -1,0 +1,29 @@
+association_accuracy,case,domain,error,eval_count,eval_duration_ns,evidence_accuracy,f1,hallucination_rate,latency_s,memory_bytes_peak,missing_detection,model,numeric_accuracy,ok,precision,progressive_stage1_ok,recall,repeat,strategy,tokens_per_s,unit_accuracy,vram_bytes_peak
+1.0,eval_access_en,access_control,,,,1.0,1.0,0.0,0.0,,1.0,deterministic,1.0,True,1.0,,1.0,1,deterministic,,1.0,
+1.0,eval_fire_fr,fire_detection,,,,1.0,1.0,0.0,0.0,,1.0,deterministic,1.0,True,1.0,,1.0,1,deterministic,,1.0,
+0.0,eval_network_variants_en,network,,,,0.0,0.0,0.0,0.0,,1.0,deterministic,0.0,True,0.0,,0.0,1,deterministic,,0.0,
+1.0,eval_video_fr,video_surveillance,,,,1.0,1.0,0.0,0.0,,1.0,deterministic,1.0,True,1.0,,1.0,1,deterministic,,1.0,
+0.5,eval_access_en,access_control,,118,8687902000,1.0,0.5,0.5,13.762830874999054,5801708093,1.0,qwen3:8b,0.0,True,0.5,,0.5,1,llm_json_schema,13.582105323011241,0.5,5801708093
+1.0,eval_access_en,access_control,,189,14305171000,1.0,1.0,0.0,18.134156166008324,5801708093,1.0,qwen3:8b,1.0,True,1.0,,1.0,1,hybrid_json_schema,13.212005644672127,1.0,5801708093
+0.0,eval_access_en,access_control,,114,8651277000,1.0,0.0,0.0,14.853176666001673,5801708093,1.0,qwen3:8b,0.0,True,0.0,True,0.0,1,progressive_json_schema,13.177245393945887,0.0,5801708093
+0.5,eval_fire_fr,fire_detection,,105,7926907000,0.0,0.5,0.5,10.067358542000875,5801708093,0.0,qwen3:8b,0.0,True,0.5,,0.5,1,llm_json_schema,13.246023953605107,0.5,5801708093
+0.0,eval_fire_fr,fire_detection,"JSONDecodeError: Expecting ',' delimiter: line 1 column 1296 (char 1295)",,,0.0,0.0,1.0,43.75884350000706,5801708093,0.0,qwen3:8b,0.0,False,0.0,,0.0,1,hybrid_json_schema,,0.0,5801708093
+0.0,eval_fire_fr,fire_detection,,152,11756823000,1.0,0.0,0.0,19.682668333000038,5801708093,0.0,qwen3:8b,0.0,True,0.0,True,0.0,1,progressive_json_schema,12.928662785856348,0.0,5801708093
+0.0,eval_network_variants_en,network,,232,18676708000,1.0,0.0,1.0,20.568452791994787,5801708093,1.0,qwen3:8b,0.0,True,0.0,,0.0,1,llm_json_schema,12.421889339384649,0.0,5801708093
+0.0,eval_network_variants_en,network,,182,14030195000,1.0,0.0,1.0,16.38284449999628,5801708093,1.0,qwen3:8b,0.0,True,0.0,,0.0,1,hybrid_json_schema,12.972022127988954,0.0,5801708093
+0.0,eval_network_variants_en,network,,266,20882548000,1.0,0.0,1.0,29.245963375011343,5801708093,0.0,qwen3:8b,0.0,True,0.0,True,0.0,1,progressive_json_schema,12.737909186177856,0.0,5801708093
+1.0,eval_video_fr,video_surveillance,,125,9815684000,1.0,1.0,0.0,11.841845666000154,5801708093,0.0,qwen3:8b,1.0,True,1.0,,1.0,1,llm_json_schema,12.73472128890865,1.0,5801708093
+0.0,eval_video_fr,video_surveillance,"JSONDecodeError: Expecting ',' delimiter: line 1 column 1362 (char 1361)",,,0.0,0.0,1.0,44.54300162498839,5801708093,0.0,qwen3:8b,0.0,False,0.0,,0.0,1,hybrid_json_schema,,0.0,5801708093
+0.0,eval_video_fr,video_surveillance,,159,12060957000,1.0,0.0,0.0,20.705765624996275,5801708093,0.0,qwen3:8b,0.0,True,0.0,True,0.0,1,progressive_json_schema,13.183033485651263,0.0,5801708093
+0.0,eval_access_en,access_control,,88,10860996000,1.0,0.0,0.0,20.003900166993844,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,,0.0,1,llm_json_schema,8.102387663157227,0.0,9693969775
+1.0,eval_access_en,access_control,,230,29448006000,1.0,1.0,0.0,35.65986504100147,9693969775,1.0,qwen3:14b-q4_K_M,1.0,True,1.0,,1.0,1,hybrid_json_schema,7.810376023422435,1.0,9693969775
+0.0,eval_access_en,access_control,,248,35565082000,1.0,0.0,1.0,50.861806916000205,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,True,0.0,1,progressive_json_schema,6.973131680112534,0.0,9693969775
+0.0,eval_fire_fr,fire_detection,,203,30325183000,1.0,0.0,0.0,34.21038387500448,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,,0.0,1,llm_json_schema,6.694106347190057,0.0,9693969775
+1.0,eval_fire_fr,fire_detection,,254,41033352000,1.0,1.0,0.0,48.81758545800403,9693969775,1.0,qwen3:14b-q4_K_M,1.0,True,1.0,,1.0,1,hybrid_json_schema,6.190086542283945,1.0,9693969775
+0.0,eval_fire_fr,fire_detection,,115,18049370000,1.0,0.0,0.0,27.549552166994545,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,True,0.0,1,progressive_json_schema,6.371413517480112,0.0,9693969775
+0.0,eval_network_variants_en,network,,281,40867882000,1.0,0.0,1.0,45.13170149999496,9693969775,1.0,qwen3:14b-q4_K_M,0.0,True,0.0,,0.0,1,llm_json_schema,6.875815096069818,0.0,9693969775
+0.0,eval_network_variants_en,network,,205,30271850000,1.0,0.0,0.0,34.42207283301104,9693969775,1.0,qwen3:14b-q4_K_M,0.0,True,0.0,,0.0,1,hybrid_json_schema,6.771968016490568,0.0,9693969775
+0.0,eval_network_variants_en,network,,238,31727533000,1.0,0.0,1.0,39.406662084002164,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,True,0.0,1,progressive_json_schema,7.501371127720519,0.0,9693969775
+0.0,eval_video_fr,video_surveillance,,232,31104339000,1.0,0.0,1.0,36.30123758300033,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,,0.0,1,llm_json_schema,7.458766444128583,0.0,9693969775
+1.0,eval_video_fr,video_surveillance,,233,31480636000,1.0,1.0,0.0,38.75928733299952,9693969775,1.0,qwen3:14b-q4_K_M,1.0,True,1.0,,1.0,1,hybrid_json_schema,7.401375245404826,1.0,9693969775
+0.0,eval_video_fr,video_surveillance,,166,24459158000,1.0,0.0,1.0,59.04425095899205,9693969775,0.0,qwen3:14b-q4_K_M,0.0,True,0.0,True,0.0,1,progressive_json_schema,6.786823978159838,0.0,9693969775

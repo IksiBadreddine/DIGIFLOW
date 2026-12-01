@@ -8,15 +8,11 @@ import sys
 import logging
 from pathlib import Path
 
-from dotenv import load_dotenv  # ✅ AJOUTER
-
-# ✅ Charger les variables d'environnement
-load_dotenv()
-
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from ingestion import DocumentProcessor
 from services.vector_store import VectorStore
+from config import get_settings
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -38,7 +34,7 @@ def index_knowledge_base():
     logger.info(f"✅ Collection {collection_name} prête")
     
     # 3. Chemin de la base de connaissances
-    kb_path = Path("data/knowledge_base")
+    kb_path = get_settings().resolve_path(Path("data/knowledge_base"))
     
     if not kb_path.exists():
         logger.error(f"❌ Dossier non trouvé: {kb_path}")

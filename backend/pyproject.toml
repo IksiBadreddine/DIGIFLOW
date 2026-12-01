@@ -38,4 +38,8 @@ dependencies = [
     "transformers>=5.13.1",
     "uvicorn>=0.44.0",
     "xlrd>=2.0.2",
+    "pydantic-settings>=2.8.0",
 ]
+
+# Deprecated duplicate retained temporarily for tools whose build context is backend/.
+# The repository root pyproject.toml is the dependency source of truth.

@@ -1,0 +1,73 @@
+{
+  "01_simple_native.pdf": {
+    "markers": [
+      "SIMPLE-001"
+    ],
+    "language": "en-fr"
+  },
+  "02_multicolumn.pdf": {
+    "markers": [
+      "COL-01",
+      "COL-08"
+    ]
+  },
+  "03_datasheet_table.pdf": {
+    "markers": [
+      "TAB-001",
+      "TAB-002",
+      "TAB-003"
+    ],
+    "values": [
+      "24",
+      "8",
+      "1500",
+      "1 Gbps",
+      "25 fps",
+      "230 V"
+    ]
+  },
+  "04_merged_cells.pdf": {
+    "markers": [
+      "MERGED-TABLE-001"
+    ]
+  },
+  "05_scanned.pdf": {
+    "markers": [
+      "SCAN-001",
+      "8 MP",
+      "25"
+    ]
+  },
+  "06_diagram.pdf": {
+    "markers": [
+      "CLIENT",
+      "SWITCH",
+      "CAMERA"
+    ]
+  },
+  "07_long_40_pages.pdf": {
+    "markers": [
+      "LONG-PAGE-001",
+      "LONG-PAGE-040"
+    ],
+    "pages": 40
+  },
+  "08_sample.docx": {
+    "markers": [
+      "DOCX-001",
+      "DOCX-TAB-1"
+    ]
+  },
+  "09_sample.xlsx": {
+    "markers": [
+      "XLSX-001",
+      "XLSX-MERGED-001"
+    ]
+  },
+  "10_sample.png": {
+    "markers": [
+      "PNG-001",
+      "Network"
+    ]
+  }
+}

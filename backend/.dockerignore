@@ -1,0 +1,36 @@
+# Git
+.git
+.github
+
+# Secrets
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Python
+**/.venv
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/.ruff_cache
+**/.mypy_cache
+
+# Frontend
+frontend/
+
+# Generated data
+**/chroma_db
+**/uploads
+**/exports
+**/offers
+
+# Temporary files
+**/.DS_Store
+**/*.log
+**/.cache
+**/*.zip
+
+# Documentation and project context
+docs/
+CONTEXTE_PROJET_CHATGPT.txt

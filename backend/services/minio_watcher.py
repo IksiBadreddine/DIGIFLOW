@@ -14,6 +14,7 @@ from ingestion import DocumentProcessor
 from services.vector_store import VectorStore
 from services.document_service import DocumentService
 from services.storage_service import StorageService
+from config import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -35,7 +36,7 @@ class MinioWatcher:
         self.vector_store = VectorStore()
         self.doc_service = DocumentService()
         
-        self.prefix = os.getenv("KNOWLEDGE_BASE_PREFIX", "knowledge_base/")
+        self.prefix = get_settings().knowledge_base_prefix
         
     def start(self):
         """Démarre la surveillance"""

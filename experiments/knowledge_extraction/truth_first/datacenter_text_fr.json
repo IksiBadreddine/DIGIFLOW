@@ -1,0 +1,76 @@
+{
+  "manufacturers": [
+    "ClimaCore"
+  ],
+  "products": [
+    {
+      "manufacturer": "ClimaCore",
+      "name": "CC-42",
+      "reference": "CC-42",
+      "category": "cooling",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 42,
+          "unit": "kW",
+          "evidence": [
+            {
+              "fragment_id": "datacenter_text_fr-text",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": false,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "datacenter_text_fr-text",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "datacenter_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "EN 50600",
+      "evidence": [
+        {
+          "fragment_id": "datacenter_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "subject": "CC-42 capacity",
+      "values": [
+        "42 kW",
+        "40 kW"
+      ],
+      "evidence": [
+        {
+          "fragment_id": "datacenter_text_fr-text",
+          "page": 1
+        },
+        {
+          "fragment_id": "datacenter_text_fr-erratum",
+          "page": 2
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "voltage absent"
+  ]
+}

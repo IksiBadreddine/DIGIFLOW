@@ -1,8 +1,8 @@
 # backend/routers/analyze.py
 
-import os
 import json
 import logging
+import os
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -15,6 +15,7 @@ from services.vector_store import VectorStore
 from services.storage_service import StorageService
 from services.document_service import DocumentService
 from services.product_service import ProductService  # ✅ AJOUTER
+from config import get_settings
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -39,7 +40,7 @@ async def analyze_document(file: UploadFile = File(...)):
     product_service = ProductService()
     
     # 2. Sauvegarder le fichier temporairement
-    upload_dir = os.getenv("UPLOAD_DIR", "./uploads")
+    upload_dir = str(get_settings().resolve_path(get_settings().upload_dir))
     os.makedirs(upload_dir, exist_ok=True)
     
     file_path = os.path.join(upload_dir, file.filename)
@@ -378,7 +379,7 @@ async def get_products():
         
         # Fallback sur JSON
         import json
-        catalog_path = os.getenv("CATALOG_PATH", "data/products/catalog.json")
+        catalog_path = str(get_settings().resolve_path(get_settings().catalog_path))
         
         if os.path.exists(catalog_path):
             try:

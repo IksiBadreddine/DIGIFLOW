@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "SafeLoop"
+  ],
+  "products": [
+    {
+      "manufacturer": "SafeLoop",
+      "name": "SL-200",
+      "reference": "SL-200",
+      "category": "panel",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 200,
+          "unit": "devices",
+          "evidence": [
+            {
+              "fragment_id": "fire_table_en-table",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "fire_table_en-table",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "fire_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "EN 54",
+      "evidence": [
+        {
+          "fragment_id": "fire_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

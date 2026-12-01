@@ -1,0 +1,20 @@
+{
+  "id": "video_text_fr",
+  "domain": "video_surveillance",
+  "language": "fr",
+  "text": "FICHE FABRICANT: VisionHub. Référence: VH-NVR16. Catégorie: recorder. Capacité nominale: 16 channels. Option: conflict. Norme: ONVIF Profile S. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+  "fragments": [
+    {
+      "id": "video_text_fr-text",
+      "page": 1,
+      "text": "FICHE FABRICANT: VisionHub. Référence: VH-NVR16. Catégorie: recorder. Capacité nominale: 16 channels. Option: conflict. Norme: ONVIF Profile S. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+      "cells": {}
+    },
+    {
+      "id": "video_text_fr-erratum",
+      "page": 2,
+      "text": "Erratum: VH-NVR16 capacity is 14 channels.",
+      "cells": {}
+    }
+  ]
+}

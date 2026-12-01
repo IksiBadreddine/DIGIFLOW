@@ -1,0 +1,38 @@
+{
+  "id": "eval_network_variants_en",
+  "domain": "network",
+  "language": "en",
+  "text": "CATALOGUE TABLE — AtlasNet. The manufacturer cell is merged across two rows. AX-24 has 24 ports; AX-48 has 48 ports. An erratum says AX-48 has 46 ports. Both support PoE. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "f7",
+      "page": 2,
+      "text": "AtlasNet (merged manufacturer cell) | AX-24 | 24 | true\n | AX-48 | 48 | true",
+      "cells": {
+        "manufacturer": "AtlasNet",
+        "rows": 2,
+        "merged_cells": [
+          "manufacturer"
+        ]
+      }
+    },
+    {
+      "id": "f7-errata",
+      "page": 3,
+      "text": "Erratum: AX-48 capacity 46 ports.",
+      "cells": {
+        "reference": "AX-48",
+        "value": 46
+      }
+    },
+    {
+      "id": "f7-note",
+      "page": 2,
+      "text": "Voltage: not specified.",
+      "cells": {
+        "field": "voltage",
+        "value": null
+      }
+    }
+  ]
+}

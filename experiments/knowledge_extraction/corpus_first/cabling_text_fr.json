@@ -1,0 +1,14 @@
+{
+  "id": "cabling_text_fr",
+  "domain": "cabling",
+  "language": "fr",
+  "text": "FICHE FABRICANT: Cuivrex. Référence: CX-CAT6A. Catégorie: copper. Capacité nominale: 500 MHz. Option: unknown. Norme: ISO 11801. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+  "fragments": [
+    {
+      "id": "cabling_text_fr-text",
+      "page": 1,
+      "text": "FICHE FABRICANT: Cuivrex. Référence: CX-CAT6A. Catégorie: copper. Capacité nominale: 500 MHz. Option: unknown. Norme: ISO 11801. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+      "cells": {}
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "manufacturers": [
+    "VisionNova"
+  ],
+  "products": [
+    {
+      "manufacturer": "VisionNova",
+      "name": "VN-CAM-4K",
+      "reference": "VN-CAM-4K",
+      "category": "camera",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 8,
+          "unit": "MP",
+          "evidence": [
+            {
+              "fragment_id": "f4",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "value": "PoE",
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "f4-table",
+              "page": 1,
+              "cell": "flag"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f4",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "IEC 62443",
+      "evidence": [
+        {
+          "fragment_id": "f4",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

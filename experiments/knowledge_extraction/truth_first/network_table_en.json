@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "NetAxis"
+  ],
+  "products": [
+    {
+      "manufacturer": "NetAxis",
+      "name": "NA-S24",
+      "reference": "NA-S24",
+      "category": "switch",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 24,
+          "unit": "ports",
+          "evidence": [
+            {
+              "fragment_id": "network_table_en-table",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "network_table_en-table",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "network_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "EN 50173",
+      "evidence": [
+        {
+          "fragment_id": "network_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "datacenter_text_fr",
+  "domain": "datacenter",
+  "language": "fr",
+  "text": "FICHE FABRICANT: ClimaCore. Référence: CC-42. Catégorie: cooling. Capacité nominale: 42 kW. Option: conflict. Norme: EN 50600. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+  "fragments": [
+    {
+      "id": "datacenter_text_fr-text",
+      "page": 1,
+      "text": "FICHE FABRICANT: ClimaCore. Référence: CC-42. Catégorie: cooling. Capacité nominale: 42 kW. Option: conflict. Norme: EN 50600. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+      "cells": {}
+    },
+    {
+      "id": "datacenter_text_fr-erratum",
+      "page": 2,
+      "text": "Erratum: CC-42 capacity is 40 kW.",
+      "cells": {}
+    }
+  ]
+}

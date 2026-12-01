@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "Cuivrex"
+  ],
+  "products": [
+    {
+      "manufacturer": "Cuivrex",
+      "name": "CX-CAT6A",
+      "reference": "CX-CAT6A",
+      "category": "copper",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 500,
+          "unit": "MHz",
+          "evidence": [
+            {
+              "fragment_id": "cabling_text_fr-text",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": false,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "cabling_text_fr-text",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "cabling_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "ISO 11801",
+      "evidence": [
+        {
+          "fragment_id": "cabling_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

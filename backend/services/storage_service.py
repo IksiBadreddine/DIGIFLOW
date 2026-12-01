@@ -1,12 +1,12 @@
 # backend/services/storage_service.py
 
-import os
 import logging
 from io import BytesIO
 from typing import Optional, List
 
 from minio import Minio
 from minio.error import S3Error
+from config import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -15,11 +15,11 @@ class StorageService:
     """Service de stockage avec MinIO"""
     
     def __init__(self):
-        self.endpoint = os.getenv("MINIO_ENDPOINT", "localhost:9000")
-        self.access_key = os.getenv("MINIO_ACCESS_KEY", "minioadmin")
-        self.secret_key = os.getenv("MINIO_SECRET_KEY", "minioadmin123")
-        self.bucket = os.getenv("MINIO_BUCKET", "documents")
-        self.secure = os.getenv("MINIO_SECURE", "false").lower() == "true"
+        settings = get_settings()
+        self.endpoint = settings.minio_endpoint
+        self.access_key, self.secret_key = settings.require_minio_credentials()
+        self.bucket = settings.minio_bucket
+        self.secure = settings.minio_secure
         
         self.client = Minio(
             self.endpoint,

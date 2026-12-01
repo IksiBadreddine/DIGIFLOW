@@ -1,0 +1,25 @@
+{
+  "id": "network_table_en",
+  "domain": "network",
+  "language": "en",
+  "text": "NetAxis | NA-S24 | switch | 24 | ports | true | standard EN 50173. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "network_table_en-table",
+      "page": 1,
+      "text": "NetAxis | NA-S24 | switch | 24 | ports | true",
+      "cells": {
+        "rows": [
+          {
+            "manufacturer": "NetAxis",
+            "reference": "NA-S24",
+            "category": "switch",
+            "value": "24",
+            "unit": "ports",
+            "enabled": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

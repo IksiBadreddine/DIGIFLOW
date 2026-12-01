@@ -1,0 +1,14 @@
+# Dependencies must be installed inside the build image, not copied from a host.
+node_modules
+dist
+.vite
+.git
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+coverage
+*.log
+.DS_Store
+# Keep package.json, package-lock.json, source and public assets.

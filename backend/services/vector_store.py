@@ -214,7 +214,6 @@ Service d'indexation vectorielle avec ChromaDB
 Support OpenAI et Hugging Face pour les embeddings
 """
 
-import os
 import logging
 import uuid
 from typing import List, Dict, Any, Optional
@@ -222,6 +221,7 @@ from typing import List, Dict, Any, Optional
 import chromadb
 from chromadb.config import Settings
 from chromadb.utils import embedding_functions
+from config import get_settings
 
 logger = logging.getLogger(__name__)
 
@@ -286,14 +286,12 @@ class VectorStore:
         self.config = config or {}
         
         # Configuration ChromaDB
-        self.persist_dir = self.config.get(
-            "persist_dir",
-            os.getenv("CHROMA_PERSIST_DIR", "./chroma_db")
-        )
+        settings = get_settings()
+        self.persist_dir = self.config.get("persist_dir", str(settings.resolve_path(settings.chroma_persist_dir)))
         
         # Configuration des embeddings
-        self.embedding_provider = os.getenv("EMBEDDING_PROVIDER", "openai")
-        self.embedding_model = os.getenv("EMBEDDING_MODEL", "text-embedding-3-small")
+        self.embedding_provider = settings.embedding_provider
+        self.embedding_model = settings.embedding_model
         
         logger.info(f"📚 Provider embeddings: {self.embedding_provider}")
         logger.info(f"📚 Modèle embeddings: {self.embedding_model}")
@@ -318,7 +316,7 @@ class VectorStore:
         if provider == "openai":
             # ✅ Utiliser la fonction native de ChromaDB pour OpenAI
             return embedding_functions.OpenAIEmbeddingFunction(
-                api_key=os.getenv("OPENAI_API_KEY"),
+                api_key=get_settings().require_openai_key("Chroma embeddings"),
                 model_name=self.embedding_model
             )
         

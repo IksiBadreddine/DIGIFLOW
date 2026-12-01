@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "GateLogic"
+  ],
+  "products": [
+    {
+      "manufacturer": "GateLogic",
+      "name": "GL-2D",
+      "reference": "GL-2D",
+      "category": "controller",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 2,
+          "unit": "doors",
+          "evidence": [
+            {
+              "fragment_id": "access_table_en-table",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "access_table_en-table",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "access_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "EN 60839",
+      "evidence": [
+        {
+          "fragment_id": "access_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

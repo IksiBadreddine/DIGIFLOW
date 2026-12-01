@@ -1,7 +1,12 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 import logging
-import os
+
+from config import get_settings
+
+# Load and validate non-secret configuration before importing services that create
+# database/vector clients at module import time.
+settings = get_settings()
 
 from routers import analyze, offer
 # ✅ Supprimer l'indexation automatique
@@ -10,24 +15,20 @@ from routers import analyze, offer
 # ✅ Ajouter le watcher
 from services.minio_watcher import MinioWatcher
 
-from dotenv import load_dotenv
-
-load_dotenv() 
-
 # Configuration du logging
-logging.basicConfig(level=logging.INFO)
+logging.basicConfig(level=getattr(logging, settings.log_level.upper(), logging.INFO))
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="DIGIFLOW API",
+    title=settings.app_name,
     description="API pour l'analyse et la génération d'offres techniques",
-    version="1.0.0"
+    version=settings.app_version
 )
 
 # CORS
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:5173"],
+    allow_origins=settings.cors_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -77,8 +78,8 @@ async def health_check():
     """Vérifie l'état du serveur"""
     return {
         "status": "ok",
-        "model": os.getenv("LLM_MODEL", "qwen2.5:7b"),
+        "model": settings.llm_model,
         "ingestion": "active",
         "watcher": "running" if watcher and watcher.running else "stopped",
-        "version": "1.0.0"
+        "version": settings.app_version
     }

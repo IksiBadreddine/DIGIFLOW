@@ -30,6 +30,7 @@ dependencies = [
     "python-docx>=1.2.0",
     "python-dotenv>=1.2.2",
     "python-multipart>=0.0.26",
+    "pydantic-settings>=2.8.0",
     "reportlab>=5.0.0",
     "sentence-transformers>=5.6.0",
     "sqlalchemy>=2.0.51",
@@ -38,4 +39,51 @@ dependencies = [
     "transformers>=5.13.1",
     "uvicorn>=0.44.0",
     "xlrd>=2.0.2",
+    "alembic>=1.20.1",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "ruff>=0.9.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+addopts = "-ra --strict-markers"
+markers = [
+    "unit: isolated tests without external services",
+    "integration: tests requiring explicitly configured isolated services",
+    "evaluation: model or benchmark evaluations, not part of CI by default",
+]
+
+[tool.coverage.run]
+source = ["backend/app"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+fail_under = 60
+
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+src = ["backend"]
+exclude = ["backend/ingestion", "backend/routers", "backend/services", "backend/models"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/app/api/v1/library.py" = ["B008"]
+"backend/app/api/v1/manufacturers.py" = ["B008"]
+"backend/app/api/v1/products.py" = ["B008"]
+"backend/app/api/v1/standards.py" = ["B008"]
+"backend/app/api/v1/ingestion.py" = ["B008"]
+"backend/alembic/versions/f2_persistent_ingestion.py" = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"

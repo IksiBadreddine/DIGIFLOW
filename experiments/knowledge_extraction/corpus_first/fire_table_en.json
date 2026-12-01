@@ -1,0 +1,25 @@
+{
+  "id": "fire_table_en",
+  "domain": "fire_detection",
+  "language": "en",
+  "text": "SafeLoop | SL-200 | panel | 200 | devices | true | standard EN 54. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "fire_table_en-table",
+      "page": 1,
+      "text": "SafeLoop | SL-200 | panel | 200 | devices | true",
+      "cells": {
+        "rows": [
+          {
+            "manufacturer": "SafeLoop",
+            "reference": "SL-200",
+            "category": "panel",
+            "value": "200",
+            "unit": "devices",
+            "enabled": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

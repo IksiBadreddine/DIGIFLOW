@@ -1,0 +1,188 @@
+[
+  {
+    "path": "backend/data/knowledge_base/boq/09_boq_client_simple.xlsx",
+    "bytes": 5364,
+    "sha256": "360c86c2050058d892c731c5c657a1240f3973cbe73a37b34d7760530d8415ae",
+    "xml_parts_valid": 7,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/boq/10_catalogue_produits.xlsx",
+    "bytes": 5656,
+    "sha256": "feeb09fd7ade43c5ec8a74cb3bd081768f7e6882979b0aca8fb3eaa3a5db78db",
+    "xml_parts_valid": 7,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/checklists/11_checklist_conformite_generique.xlsx",
+    "bytes": 5732,
+    "sha256": "a2645aefc270a622cd3546e24e375e4c89ae681fa7e6827141e2ea53f5ec47a3",
+    "xml_parts_valid": 7,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/documents_techniques/01_cahier_des_charges_client.pdf",
+    "bytes": 2987,
+    "sha256": "9e6377f5e0ea9e5396668e7fe9a5a4414d30f58d42f7485abde0ed7438108dc0",
+    "pages": 1,
+    "extracted_characters": 1285,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/documents_techniques/02_cahier_des_charges_client_variante_incompatible.pdf",
+    "bytes": 2989,
+    "sha256": "1c16ca5da46e27e8ab9a7d764d05aa41c94491d18a791291cd175cc0bc09bd3b",
+    "pages": 1,
+    "extracted_characters": 1308,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/documents_techniques/08_architecture_reseau_simplifiee.pdf",
+    "bytes": 33158,
+    "sha256": "d37b3ff2d648d86ae8b5c204ac5e15751dba281372d7eb28fdf12853f28d83c8",
+    "pages": 1,
+    "extracted_characters": 443,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/fiches_produits/03_datasheet_cisco_switch.pdf",
+    "bytes": 2450,
+    "sha256": "412ab16c76d2396eb1cc4bbc53e9c2da9cf3de1e69d2db5ed4f10511825e2a7c",
+    "pages": 1,
+    "extracted_characters": 619,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/fiches_produits/04_datasheet_hikvision_camera.pdf",
+    "bytes": 2392,
+    "sha256": "66f59a5f3fb101290057a6f3e0019f4ccc027fe8cb090df9a16b393068211bd6",
+    "pages": 1,
+    "extracted_characters": 529,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/fiches_produits/05_datasheet_apc_onduleur.pdf",
+    "bytes": 2399,
+    "sha256": "f8fd598729eb83ce740535c42bd858bc21f146cb5c898db3b8139317855321cb",
+    "pages": 1,
+    "extracted_characters": 534,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/images/topologie_reseau.png",
+    "bytes": 29930,
+    "sha256": "5d269a53a72a131fb0cbf3e8c5fcc3aa0d720594cb33f8602ab96137f1a76d10",
+    "dimensions": [
+      1000,
+      650
+    ],
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/normes/06_norme_ansi_tia_simplifiee.pdf",
+    "bytes": 2438,
+    "sha256": "17ec73fbca0460b1a7ae7c9412a20d15aeafdef5718360348382e34f8ce8c608",
+    "pages": 1,
+    "extracted_characters": 725,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/normes/07_norme_en54_simplifiee.pdf",
+    "bytes": 2353,
+    "sha256": "7f863fadf11736d3e729b87f9b715ae44935f5d07b1d1e47c83b7cf3be2f7d9f",
+    "pages": 1,
+    "extracted_characters": 676,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/offres_existantes/17_output_rapport.pdf",
+    "bytes": 4923,
+    "sha256": "d37f64baf646ebafa30517c492ba6f493c6269a85a78d51088b221780d9237d2",
+    "pages": 3,
+    "extracted_characters": 1644,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/offres_existantes/18_offre_technique_exemple.docx",
+    "bytes": 9734,
+    "sha256": "3cc37fa57c3ca1b71acb5f511e7a9b2d080de05c7e22596d4f5286ee9da7caad",
+    "xml_parts_valid": 12,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/offres_existantes/19_output_offre_technique_generee.docx",
+    "bytes": 9822,
+    "sha256": "53a29e083e541751f540f60cac1750285c69711482859a508ce633016bfa6380",
+    "xml_parts_valid": 12,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/outputs/13_output_analyse_nlp.json",
+    "bytes": 1773,
+    "sha256": "b8051d657d3b42d6cb1e7bd29d5c214c94512610abff76764914d4e23361d04a",
+    "json_type": "dict",
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/outputs/14_output_produits_recommandes.json",
+    "bytes": 1372,
+    "sha256": "309256fcc018a7584e250ac4bfcc0291ca65e3b51229ee316b073ad33a30cdd9",
+    "json_type": "dict",
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/outputs/15_output_compliance_checklist.xlsx",
+    "bytes": 5879,
+    "sha256": "67650bf66db0ffdaf2227205cbba21ab2a1978e776c9ecbcaa50b198b304742d",
+    "xml_parts_valid": 7,
+    "status": "readable"
+  },
+  {
+    "path": "backend/data/knowledge_base/outputs/16_output_boq_genere.xlsx",
+    "bytes": 7145,
+    "sha256": "40462293e3186df82365aecb85f35eeb5b49a4546a257195ad8c08c04b37bb63",
+    "xml_parts_valid": 9,
+    "status": "readable"
+  },
+  {
+    "path": "backend/tests/mes_documents/10.EquipementsReseauActif.pdf",
+    "bytes": 224044,
+    "sha256": "9bdb600433fbe7400be7af86b686d4487ef3c11f64ab0748e224b41e9f031037",
+    "pages": 4,
+    "extracted_characters": 4613,
+    "status": "readable"
+  },
+  {
+    "path": "backend/tests/mes_documents/Capture d'écran 2026-06-17 143228.png",
+    "bytes": 102232,
+    "sha256": "e7b9cb5d220cd91c82a2e1a2872d2f57cbe00395d313a67ebd317beb7abcc61c",
+    "dimensions": [
+      942,
+      592
+    ],
+    "status": "readable"
+  },
+  {
+    "path": "backend/tests/mes_documents/IEEE.pdf",
+    "bytes": 103470,
+    "sha256": "6d3e6176bfae76ace7dd12567b5d5f52b741a515e369f34e906fd8d9f277560d",
+    "pages": 5,
+    "extracted_characters": 10439,
+    "status": "readable"
+  },
+  {
+    "path": "backend/tests/mes_documents/Tableaux.xlsx",
+    "bytes": 12750,
+    "sha256": "ea437808d7800215b60e5985d21901d4728bbc6bd237b33b97da5260dd577c52",
+    "xml_parts_valid": 10,
+    "status": "readable"
+  },
+  {
+    "path": "backend/tests/mes_documents/datasheets.pdf",
+    "bytes": 103470,
+    "sha256": "6d3e6176bfae76ace7dd12567b5d5f52b741a515e369f34e906fd8d9f277560d",
+    "pages": 5,
+    "extracted_characters": 10439,
+    "status": "readable"
+  }
+]

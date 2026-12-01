@@ -1,0 +1,76 @@
+{
+  "manufacturers": [
+    "VisionHub"
+  ],
+  "products": [
+    {
+      "manufacturer": "VisionHub",
+      "name": "VH-NVR16",
+      "reference": "VH-NVR16",
+      "category": "recorder",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 16,
+          "unit": "channels",
+          "evidence": [
+            {
+              "fragment_id": "video_text_fr-text",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": false,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "video_text_fr-text",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "video_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "ONVIF Profile S",
+      "evidence": [
+        {
+          "fragment_id": "video_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [
+    {
+      "subject": "VH-NVR16 capacity",
+      "values": [
+        "16 channels",
+        "14 channels"
+      ],
+      "evidence": [
+        {
+          "fragment_id": "video_text_fr-text",
+          "page": 1
+        },
+        {
+          "fragment_id": "video_text_fr-erratum",
+          "page": 2
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "voltage absent"
+  ]
+}

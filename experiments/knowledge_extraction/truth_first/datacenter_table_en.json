@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "PowerVault"
+  ],
+  "products": [
+    {
+      "manufacturer": "PowerVault",
+      "name": "PV-10",
+      "reference": "PV-10",
+      "category": "ups",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 10,
+          "unit": "kVA",
+          "evidence": [
+            {
+              "fragment_id": "datacenter_table_en-table",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "datacenter_table_en-table",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "datacenter_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "IEC 62040",
+      "evidence": [
+        {
+          "fragment_id": "datacenter_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

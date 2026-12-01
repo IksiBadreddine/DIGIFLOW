@@ -1,0 +1,59 @@
+{
+  "manufacturers": [
+    "AtlasNet"
+  ],
+  "products": [
+    {
+      "manufacturer": "AtlasNet",
+      "name": "AS-24P",
+      "reference": "AS-24P",
+      "category": "switch",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 24,
+          "unit": "ports",
+          "evidence": [
+            {
+              "fragment_id": "f1",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "value": "802.3at",
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "f1-table",
+              "page": 1,
+              "cell": "flag"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f1",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "802.3at",
+      "evidence": [
+        {
+          "fragment_id": "f1",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

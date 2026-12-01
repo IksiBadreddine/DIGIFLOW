@@ -1,0 +1,25 @@
+{
+  "id": "cabling_table_en",
+  "domain": "cabling",
+  "language": "en",
+  "text": "FiberGrid | FG-OM4-24 | fiber | 24 | cores | true | standard ISO 11801. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "cabling_table_en-table",
+      "page": 1,
+      "text": "FiberGrid | FG-OM4-24 | fiber | 24 | cores | true",
+      "cells": {
+        "rows": [
+          {
+            "manufacturer": "FiberGrid",
+            "reference": "FG-OM4-24",
+            "category": "fiber",
+            "value": "24",
+            "unit": "cores",
+            "enabled": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

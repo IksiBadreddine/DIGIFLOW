@@ -1,0 +1,25 @@
+{
+  "id": "video_table_en",
+  "domain": "video_surveillance",
+  "language": "en",
+  "text": "CamSecure | CS-4K | camera | 8 | MP | true | standard EN 62676. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "video_table_en-table",
+      "page": 1,
+      "text": "CamSecure | CS-4K | camera | 8 | MP | true",
+      "cells": {
+        "rows": [
+          {
+            "manufacturer": "CamSecure",
+            "reference": "CS-4K",
+            "category": "camera",
+            "value": "8",
+            "unit": "MP",
+            "enabled": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

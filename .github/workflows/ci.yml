@@ -1,0 +1,72 @@
+name: DIGIFLOW CI
+on:
+  push:
+    branches: ["DigiFlow-V1-", "main", "develop"]
+  pull_request:
+    branches: ["DigiFlow-V1-", "main", "develop"]
+permissions:
+  contents: read
+jobs:
+  backend-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: uv sync --locked --group dev
+      - run: uv lock --check
+      - run: uv run ruff check backend/app backend/tests/unit backend/tests/test_backend_foundation.py
+      - run: uv run ruff format --check backend/app backend/tests/unit backend/tests/test_backend_foundation.py
+      - run: uv run pytest backend/tests -m 'not integration and not evaluation' --cov=backend/app --cov-report=term-missing
+  infrastructure-integration:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_USER: digiflow, POSTGRES_PASSWORD: digiflow_test_only, POSTGRES_DB: digiflow_test}
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U digiflow -d digiflow_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+      minio:
+        image: minio/minio:latest
+        env: {MINIO_ROOT_USER: digiflowtest, MINIO_ROOT_PASSWORD: digiflow_test_only}
+        ports: ["9000:9000"]
+        options: >-
+          --health-cmd "curl -f http://localhost:9000/minio/health/live"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+        command: server /data
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: uv sync --locked --group dev
+      - run: uv run alembic upgrade head
+        env: {ALEMBIC_DATABASE_URL: postgresql://digiflow:digiflow_test_only@localhost:5432/digiflow_test}
+      - run: uv run pytest backend/tests/integration -m integration -q
+        env:
+          DIGIFLOW_INTEGRATION: "1"
+          TEST_DATABASE_URL: postgresql://digiflow:digiflow_test_only@localhost:5432/digiflow_test
+          MINIO_ENDPOINT: localhost:9000
+          MINIO_ACCESS_KEY: digiflowtest
+          MINIO_SECRET_KEY: digiflow_test_only
+          MINIO_TEST_BUCKET: digiflow-test-ci
+  frontend-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "20", cache: npm, cache-dependency-path: frontend/package-lock.json}
+      - run: npm ci
+        working-directory: frontend
+      - run: npm run build
+        working-directory: frontend
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with: {context: ., file: backend/Dockerfile, push: false, tags: digiflow-backend:ci}

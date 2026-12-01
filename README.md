@@ -1,5 +1,13 @@
 # PresalesAI — Plateforme IA de Génération d'Offres Techniques
 
+> **État du projet après le Sprint 0 :** commencer par
+> [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md), la
+> [vision V1](docs/PRODUCT_VISION.md) et l'[audit initial](docs/audit/INITIAL_AUDIT.md).
+> Les instructions ci-dessous décrivent le prototype historique et comportent des écarts
+> documentés : Compose démarre actuellement PostgreSQL et MinIO uniquement, et le code
+> lit `LLM_MODEL`. Le modèle de configuration est [.env.example](.env.example).
+> L'installation reproductible et la centralisation de configuration restent à finaliser.
+
 > Plateforme end-to-end pour générer automatiquement des offres techniques conformes
 > à partir d'un Cahier des Charges (ICT / ELV / Télécom / Sécurité).
 
@@ -136,7 +144,8 @@ Supprimer `backend/chroma_db/.products_indexed` pour forcer la réindexation.
 
 | Méthode | Endpoint               | Description                              |
 |---------|------------------------|------------------------------------------|
-| GET     | `/health`              | Santé du service + config LLM            |
+| GET     | `/api/v1/health/live`  | Liveness de la nouvelle application     |
+| GET     | `/api/v1/health/ready` | Readiness PostgreSQL de la nouvelle app  |
 | POST    | `/api/analyze`         | Upload CdC → extraction + scoring        |
 | GET     | `/api/session/{id}`    | Récupérer une session existante          |
 | POST    | `/api/generate-offer`  | Générer l'offre technique complète       |

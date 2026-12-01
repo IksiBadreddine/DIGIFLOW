@@ -1,0 +1,1 @@
+"""Premier module documentaire vertical."""

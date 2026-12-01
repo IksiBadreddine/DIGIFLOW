@@ -1,0 +1,15 @@
+[project]
+name = "digiflow-document-extraction-experiment"
+version = "0.1.0"
+description = "Isolated, non-production document extraction benchmark"
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "docling==2.60.0",
+    "openpyxl==3.1.5",
+    "pillow==11.3.0",
+    "python-docx==1.2.0",
+    "reportlab==4.4.10",
+]
+
+[dependency-groups]
+dev = ["psutil>=7.0.0"]

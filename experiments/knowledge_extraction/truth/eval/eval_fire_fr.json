@@ -1,0 +1,59 @@
+{
+  "manufacturers": [
+    "Alarmea"
+  ],
+  "products": [
+    {
+      "manufacturer": "Alarmea",
+      "name": "AL-LOOP-200",
+      "reference": "AL-LOOP-200",
+      "category": "panel",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 200,
+          "unit": "devices",
+          "evidence": [
+            {
+              "fragment_id": "f6",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "value": "EN54",
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "f6-table",
+              "page": 1,
+              "cell": "flag"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f6",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "EN54",
+      "evidence": [
+        {
+          "fragment_id": "f6",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

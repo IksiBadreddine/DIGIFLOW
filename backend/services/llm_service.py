@@ -10,7 +10,6 @@ Provides:
 """
 
 import json
-import os
 import re
 import logging
 from typing import List, Dict, Any
@@ -22,6 +21,7 @@ from langchain_core.output_parsers import StrOutputParser, JsonOutputParser
 
 from langchain_openai import ChatOpenAI
 from langchain_openai import OpenAIEmbeddings
+from config import get_settings
 
 # Configuration du logging
 logging.basicConfig(level=logging.INFO)
@@ -36,24 +36,25 @@ def get_llm(temperature: float = 0.1) -> ChatOllama:
     """
     Returns the configured local LLM with optimized parameters.
     """
-    provider = os.getenv("LLM_PROVIDER", "openai").lower()
+    settings = get_settings()
+    provider = settings.llm_provider
 
         # ✅ Utiliser OpenAI par défaut
     if provider == "openai":
         return ChatOpenAI(
-            model=os.getenv("LLM_MODEL", "gpt-4o"),
+            model=settings.llm_model,
             temperature=temperature,
-            api_key=os.getenv("OPENAI_API_KEY"),
-            timeout=120,  # 2 minutes
-            max_retries=3,
+            api_key=settings.require_openai_key("LLM"),
+            timeout=settings.llm_timeout_seconds,
+            max_retries=settings.llm_max_retries,
         )
     
     # Fallback sur Ollama si spécifié
     elif provider == "ollama":
         from langchain_ollama import ChatOllama
         return ChatOllama(
-            model=os.getenv("LLM_MODEL", "qwen2.5:7b"),
-            base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+            model=settings.llm_model,
+            base_url=settings.ollama_base_url,
             temperature=temperature,
         )
     
@@ -64,12 +65,13 @@ def get_embeddings():
     """
     Returns the configured embeddings (OpenAI)
     """
-    provider = os.getenv("EMBEDDING_PROVIDER", "openai").lower()
+    settings = get_settings()
+    provider = settings.embedding_provider
     
     if provider == "openai":
         return OpenAIEmbeddings(
-            model=os.getenv("EMBEDDING_MODEL", "text-embedding-3-small"),
-            api_key=os.getenv("OPENAI_API_KEY"),
+            model=settings.embedding_model,
+            api_key=settings.require_openai_key("Embeddings"),
         )
     
     elif provider == "huggingface":
@@ -86,7 +88,7 @@ def get_embeddings():
                     texts = [texts]
                 return self.model.encode(texts).tolist()
         
-        return HuggingFaceEmbeddingFunction(os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3"))
+        return HuggingFaceEmbeddingFunction(settings.embedding_model)
     
     else:
         raise ValueError(f"Provider embeddings non supporté: {provider}")

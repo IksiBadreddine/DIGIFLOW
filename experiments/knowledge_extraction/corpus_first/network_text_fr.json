@@ -1,0 +1,14 @@
+{
+  "id": "network_text_fr",
+  "domain": "network",
+  "language": "fr",
+  "text": "FICHE FABRICANT: Routelia. Référence: RT-100. Catégorie: router. Capacité nominale: 100 Gbps. Option: unknown. Norme: IEC 62443. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+  "fragments": [
+    {
+      "id": "network_text_fr-text",
+      "page": 1,
+      "text": "FICHE FABRICANT: Routelia. Référence: RT-100. Catégorie: router. Capacité nominale: 100 Gbps. Option: unknown. Norme: IEC 62443. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+      "cells": {}
+    }
+  ]
+}

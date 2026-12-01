@@ -1,0 +1,25 @@
+{
+  "id": "datacenter_table_en",
+  "domain": "datacenter",
+  "language": "en",
+  "text": "PowerVault | PV-10 | ups | 10 | kVA | true | standard IEC 62040. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "datacenter_table_en-table",
+      "page": 1,
+      "text": "PowerVault | PV-10 | ups | 10 | kVA | true",
+      "cells": {
+        "rows": [
+          {
+            "manufacturer": "PowerVault",
+            "reference": "PV-10",
+            "category": "ups",
+            "value": "10",
+            "unit": "kVA",
+            "enabled": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

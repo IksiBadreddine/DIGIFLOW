@@ -16,6 +16,7 @@ from ingestion import DocumentProcessor
 from services.storage_service import StorageService
 from services.vector_store import VectorStore
 from services.document_service import DocumentService
+from config import get_settings
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
@@ -34,7 +35,7 @@ def index_from_minio():
     doc_service = DocumentService()
     
     # 2. Lister les fichiers dans MinIO
-    prefix = os.getenv("KNOWLEDGE_BASE_PREFIX", "knowledge_base/")
+    prefix = get_settings().knowledge_base_prefix
     objects = storage.list_files(prefix=prefix)
     
     if not objects:

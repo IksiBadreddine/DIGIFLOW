@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "CamSecure"
+  ],
+  "products": [
+    {
+      "manufacturer": "CamSecure",
+      "name": "CS-4K",
+      "reference": "CS-4K",
+      "category": "camera",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 8,
+          "unit": "MP",
+          "evidence": [
+            {
+              "fragment_id": "video_table_en-table",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "video_table_en-table",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "video_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "EN 62676",
+      "evidence": [
+        {
+          "fragment_id": "video_table_en-table",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

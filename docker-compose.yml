@@ -1,6 +1,6 @@
 # docker-compose.yml
 
-version: "3.9"
+
 
 services:
 
@@ -11,19 +11,19 @@ services:
     image: postgres:16-alpine
     container_name: presalesai_postgres
     environment:
-      POSTGRES_DB: digiflow
-      POSTGRES_USER: digiflow
-      POSTGRES_PASSWORD: digiflow123
+      POSTGRES_DB: ${POSTGRES_DB:-digiflow}
+      POSTGRES_USER: ${POSTGRES_USER:-digiflow}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in the environment or .env}
       PGDATA: /var/lib/postgresql/data/pgdata
     ports:
-      - "5432:5432"
+      - "${POSTGRES_PORT:-5432}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
       - ./backend/scripts/init_db.sql:/docker-entrypoint-initdb.d/init.sql
     networks:
       - presalesai_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U digiflow -d digiflow"]
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
@@ -36,11 +36,11 @@ services:
     image: minio/minio:latest
     container_name: presalesai_minio
     ports:
-      - "9000:9000"   # API S3
-      - "9001:9001"   # Console Web
+      - "${MINIO_PORT:-9000}:9000"   # API S3
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"   # Console Web
     environment:
-      MINIO_ROOT_USER: minioadmin
-      MINIO_ROOT_PASSWORD: minioadmin123
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?Set MINIO_ROOT_USER in the environment or .env}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?Set MINIO_ROOT_PASSWORD in the environment or .env}
     volumes:
       - minio_data:/data
     command: server /data --console-address ":9001"
@@ -51,6 +51,36 @@ services:
       interval: 10s
       timeout: 10s
       retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    environment:
+      APP_ENV: ${APP_ENV:-development}
+      DATABASE_URL: postgresql://${POSTGRES_USER:-digiflow}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-digiflow}
+      MINIO_ENDPOINT: minio:9000
+      MINIO_ACCESS_KEY: ${MINIO_ROOT_USER}
+      MINIO_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      MINIO_BUCKET: ${MINIO_BUCKET:-documents}
+      LLM_PROVIDER: ${LLM_PROVIDER:-ollama}
+      EMBEDDING_PROVIDER: ${EMBEDDING_PROVIDER:-huggingface}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000,http://localhost:5173}
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+    networks:
+      - presalesai_network
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health/live')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
     restart: unless-stopped
 
 # ============================================================

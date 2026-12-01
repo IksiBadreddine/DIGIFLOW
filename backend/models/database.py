@@ -1,16 +1,13 @@
 # backend/models/database.py
 
-import os
+from config import get_settings
 from sqlalchemy import create_engine, Column, String, Integer, Float, DateTime, Text, JSON, Boolean, ForeignKey, UniqueConstraint
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker, relationship
 from datetime import datetime
 import uuid
 
-DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    "postgresql://digiflow:digiflow123@localhost:5432/digiflow"  # ← localhost par défaut
-)
+DATABASE_URL = get_settings().database_url
 
 
 engine = create_engine(DATABASE_URL, pool_pre_ping=True)

@@ -1,0 +1,106 @@
+{
+  "manufacturers": [
+    "AtlasNet"
+  ],
+  "products": [
+    {
+      "manufacturer": "AtlasNet",
+      "name": "AX-24",
+      "reference": "AX-24",
+      "category": "switch",
+      "attributes": [
+        {
+          "name": "ports",
+          "value": 24,
+          "unit": "ports",
+          "evidence": [
+            {
+              "fragment_id": "f7",
+              "page": 2,
+              "cell": "row_1"
+            }
+          ]
+        },
+        {
+          "name": "poe",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "f7",
+              "page": 2,
+              "cell": "row_1"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f7",
+          "page": 2
+        }
+      ]
+    },
+    {
+      "manufacturer": "AtlasNet",
+      "name": "AX-48",
+      "reference": "AX-48",
+      "category": "switch",
+      "attributes": [
+        {
+          "name": "ports",
+          "value": 48,
+          "unit": "ports",
+          "evidence": [
+            {
+              "fragment_id": "f7",
+              "page": 2,
+              "cell": "row_2"
+            }
+          ]
+        },
+        {
+          "name": "poe",
+          "value": true,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "f7",
+              "page": 2,
+              "cell": "row_2"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f7",
+          "page": 2
+        }
+      ]
+    }
+  ],
+  "standards": [],
+  "conflicts": [
+    {
+      "subject": "AX-48 ports",
+      "values": [
+        "48",
+        "46"
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f7",
+          "page": 2
+        },
+        {
+          "fragment_id": "f7-errata",
+          "page": 3
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "voltage absent"
+  ]
+}

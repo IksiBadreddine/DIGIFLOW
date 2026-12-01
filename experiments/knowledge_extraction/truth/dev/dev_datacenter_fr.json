@@ -1,0 +1,59 @@
+{
+  "manufacturers": [
+    "RefroidiX"
+  ],
+  "products": [
+    {
+      "manufacturer": "RefroidiX",
+      "name": "CR-42",
+      "reference": "CR-42",
+      "category": "cooling",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 42,
+          "unit": "kW",
+          "evidence": [
+            {
+              "fragment_id": "f2",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "option",
+          "value": "400V",
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "f2-table",
+              "page": 1,
+              "cell": "flag"
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "f2",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "IEC 62443",
+      "evidence": [
+        {
+          "fragment_id": "f2",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}

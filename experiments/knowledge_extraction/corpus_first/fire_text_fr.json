@@ -1,0 +1,20 @@
+{
+  "id": "fire_text_fr",
+  "domain": "fire_detection",
+  "language": "fr",
+  "text": "FICHE FABRICANT: DetecTel. Référence: DT-SMOKE. Catégorie: detector. Capacité nominale: 85 dB. Option: conflict. Norme: EN 54. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+  "fragments": [
+    {
+      "id": "fire_text_fr-text",
+      "page": 1,
+      "text": "FICHE FABRICANT: DetecTel. Référence: DT-SMOKE. Catégorie: detector. Capacité nominale: 85 dB. Option: conflict. Norme: EN 54. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+      "cells": {}
+    },
+    {
+      "id": "fire_text_fr-erratum",
+      "page": 2,
+      "text": "Erratum: DT-SMOKE capacity is 83 dB.",
+      "cells": {}
+    }
+  ]
+}

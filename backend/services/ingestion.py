@@ -12,10 +12,11 @@ from pypdf import PdfReader
 from docx import Document as DocxDocument
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_core.documents import Document
+from config import get_settings
 
 
-CHUNK_SIZE = 800
-CHUNK_OVERLAP = 120
+CHUNK_SIZE = get_settings().chunk_size
+CHUNK_OVERLAP = get_settings().chunk_overlap
 
 
 def extract_text_from_pdf(path: str) -> str:

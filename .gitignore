@@ -1,11 +1,75 @@
-# Python-generated files
+# Python environments and generated files
+.venv/
+venv/
+env/
+.envs/
 __pycache__/
-*.py[oc]
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+wheels/
+
+# Secrets: only explicit example templates may be committed
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# JavaScript dependencies and tooling caches
+node_modules/
+.npm/
+.vite/
+.eslintcache
+
+# Test, type-checker and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+coverage/
+htmlcov/
+coverage.xml
+
+# Build artifacts
 build/
 dist/
-wheels/
-*.egg-info
+.dist/
+site/
 
-# Virtual environments
-.venv
-backend/.env
+# Runtime state (keep knowledge_base/, catalogue and test fixtures tracked)
+chroma_db/
+uploads/
+/backend/data/offers/
+/backend/data/exports/
+/data/offers/
+/data/exports/
+/backend/test_output.docx
+/test_output.docx
+/backend/test_ocr.png
+/test_ocr.png
+
+# Logs and temporary files
+logs/
+*.log
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# macOS / desktop metadata
+.DS_Store
+._*
+.AppleDouble/
+.LSOverride
+Thumbs.db
+Desktop.ini
+
+# Keep dependency lockfiles and curated demo documents versioned.

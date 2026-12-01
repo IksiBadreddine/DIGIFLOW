@@ -66,6 +66,8 @@ def test_ocr():
 
 def test_with_your_image():
     """Test avec votre propre image"""
+    if os.getenv("DIGIFLOW_INTERACTIVE_TESTS") != "1":
+        return True
     print("\n" + "="*60)
     print("🖼️ TEST OCR AVEC VOTRE IMAGE")
     print("="*60)

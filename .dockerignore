@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+.git
+.venv
+backend/.venv
+frontend/node_modules
+backend/chroma_db
+backend/uploads
+backend/data/exports
+backend/data/offers
+backend/test_output.docx
+**/__pycache__
+**/*.pyc
+*.log

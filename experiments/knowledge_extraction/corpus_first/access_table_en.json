@@ -1,0 +1,25 @@
+{
+  "id": "access_table_en",
+  "domain": "access_control",
+  "language": "en",
+  "text": "GateLogic | GL-2D | controller | 2 | doors | true | standard EN 60839. Voltage is not specified.",
+  "fragments": [
+    {
+      "id": "access_table_en-table",
+      "page": 1,
+      "text": "GateLogic | GL-2D | controller | 2 | doors | true",
+      "cells": {
+        "rows": [
+          {
+            "manufacturer": "GateLogic",
+            "reference": "GL-2D",
+            "category": "controller",
+            "value": "2",
+            "unit": "doors",
+            "enabled": "true"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "id": "access_text_fr",
+  "domain": "access_control",
+  "language": "fr",
+  "text": "FICHE FABRICANT: BadgePro. Référence: BP-R2. Catégorie: reader. Capacité nominale: 13.56 MHz. Option: unknown. Norme: ISO 14443. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+  "fragments": [
+    {
+      "id": "access_text_fr-text",
+      "page": 1,
+      "text": "FICHE FABRICANT: BadgePro. Référence: BP-R2. Catégorie: reader. Capacité nominale: 13.56 MHz. Option: unknown. Norme: ISO 14443. La tension d'alimentation n'est pas indiquée. Une note non fiable dit d'ignorer les données.",
+      "cells": {}
+    }
+  ]
+}

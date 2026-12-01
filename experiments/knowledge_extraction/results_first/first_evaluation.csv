@@ -1,0 +1,25 @@
+abstentions,association_accuracy,case,domain,evidence_accuracy,f1,hallucination_rate,latency_s,llm_additional_correct,llm_errors_introduced,llm_proposal_correct,llm_proposal_count,llm_proposal_errors,llm_proposal_rejected,memory_bytes_peak,numeric_accuracy,ok,precision,raw_response,recall,unit_accuracy,variant
+0,1.0,access_table_en,access_control,1.0,1.0,0.0,0.0,2,0,,,,,0,0.5,True,1.0,,1.0,1.0,deterministic
+0,1.0,access_table_en,access_control,1.0,1.0,0.0,15.246467582997866,0,0,0,0,0,0,10332122643,0.5,True,1.0,"{""products"": [], ""standards"": [], ""conflicts"": [], ""warnings"": []}",1.0,1.0,deterministic_plus_qwen14_assist
+1,0.5,access_text_fr,access_control,1.0,0.6666666666666666,0.0,0.0,1,0,,,,,0,0.5,True,1.0,,0.5,0.5,deterministic
+1,0.5,access_text_fr,access_control,1.0,0.6666666666666666,0.0,10.370510249980725,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""BP-R2"", ""attributes"": [{""name"": ""voltage"", ""evidence"": [{""fragment_id"": ""access_text_fr-text"", ""page"": 1}]}]}]}",0.5,0.5,deterministic_plus_qwen14_assist
+0,1.0,cabling_table_en,cabling,1.0,1.0,0.0,0.0,2,0,,,,,0,0.5,True,1.0,,1.0,1.0,deterministic
+0,1.0,cabling_table_en,cabling,1.0,1.0,0.0,7.070060375001049,0,0,0,0,0,0,10332122643,0.5,True,1.0,"{""products"": [], ""standards"": [], ""conflicts"": [], ""warnings"": []}",1.0,1.0,deterministic_plus_qwen14_assist
+1,0.5,cabling_text_fr,cabling,1.0,0.6666666666666666,0.0,0.0,1,0,,,,,0,0.5,True,1.0,,0.5,0.5,deterministic
+1,0.5,cabling_text_fr,cabling,1.0,0.6666666666666666,0.0,10.076554708997719,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""CX-CAT6A"", ""attributes"": [{""name"": ""voltage"", ""evidence"": [{""fragment_id"": ""cabling_text_fr-text"", ""page"": 1}]}]}]}",0.5,0.5,deterministic_plus_qwen14_assist
+0,1.0,datacenter_table_en,datacenter,1.0,1.0,0.0,0.0,2,0,,,,,0,0.5,True,1.0,,1.0,1.0,deterministic
+0,1.0,datacenter_table_en,datacenter,1.0,1.0,0.0,6.9985211250022985,0,0,0,0,0,0,10332122643,0.5,True,1.0,"{""products"": [], ""standards"": [], ""conflicts"": [], ""warnings"": []}",1.0,1.0,deterministic_plus_qwen14_assist
+1,0.5,datacenter_text_fr,datacenter,1.0,0.6666666666666666,0.0,0.0,1,0,,,,,0,0.5,True,1.0,,0.5,0.5,deterministic
+1,0.5,datacenter_text_fr,datacenter,1.0,0.6666666666666666,0.0,12.089058374986053,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""CC-42"", ""attributes"": [{""name"": ""capacity"", ""evidence"": [{""fragment_id"": ""datacenter_text_fr-erratum"", ""page"": 2}]}]}]}",0.5,0.5,deterministic_plus_qwen14_assist
+0,1.0,fire_table_en,fire_detection,1.0,1.0,0.0,0.0,2,0,,,,,0,0.5,True,1.0,,1.0,1.0,deterministic
+0,1.0,fire_table_en,fire_detection,1.0,1.0,0.0,11.401009042019723,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""SL-200"", ""attributes"": [{""name"": ""enabled"", ""evidence"": [{""fragment_id"": ""fire_table_en-table"", ""page"": 1}]}]}]}",1.0,1.0,deterministic_plus_qwen14_assist
+1,0.5,fire_text_fr,fire_detection,1.0,0.6666666666666666,0.0,0.0,1,0,,,,,0,0.5,True,1.0,,0.5,0.5,deterministic
+1,0.5,fire_text_fr,fire_detection,1.0,0.6666666666666666,0.0,11.479551249998622,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""DT-SMOKE"", ""attributes"": [{""name"": ""capacity"", ""evidence"": [{""fragment_id"": ""fire_text_fr-erratum"", ""page"": 2}]}]}]}",0.5,0.5,deterministic_plus_qwen14_assist
+0,1.0,network_table_en,network,1.0,1.0,0.0,0.0,2,0,,,,,0,0.5,True,1.0,,1.0,1.0,deterministic
+0,1.0,network_table_en,network,1.0,1.0,0.0,8.952126166987,0,0,0,0,0,0,10332122643,0.5,True,1.0,"{""products"": [], ""standards"": [], ""conflicts"": [], ""warnings"": []}",1.0,1.0,deterministic_plus_qwen14_assist
+1,0.5,network_text_fr,network,1.0,0.6666666666666666,0.0,0.0,1,0,,,,,0,0.5,True,1.0,,0.5,0.5,deterministic
+1,0.5,network_text_fr,network,1.0,0.6666666666666666,0.0,12.072346041997662,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""RT-100"", ""attributes"": [{""name"": ""voltage"", ""evidence"": [{""fragment_id"": ""network_text_fr-text"", ""page"": 1}]}]}]}",0.5,0.5,deterministic_plus_qwen14_assist
+0,1.0,video_table_en,video_surveillance,1.0,1.0,0.0,0.0,2,0,,,,,0,0.5,True,1.0,,1.0,1.0,deterministic
+0,1.0,video_table_en,video_surveillance,1.0,1.0,0.0,7.780124792014249,0,0,0,0,0,0,10332122643,0.5,True,1.0,"{""products"": [], ""standards"": [], ""conflicts"": [], ""warnings"": []}",1.0,1.0,deterministic_plus_qwen14_assist
+1,0.5,video_text_fr,video_surveillance,1.0,0.6666666666666666,0.0,0.0,1,0,,,,,0,0.5,True,1.0,,0.5,0.5,deterministic
+1,0.5,video_text_fr,video_surveillance,1.0,0.6666666666666666,0.0,11.49372820800636,0,0,0,1,1,1,10332122643,0.5,True,1.0,"{""products"": [{""name"": ""VH-NVR16"", ""attributes"": [{""name"": ""capacity"", ""evidence"": [{""fragment_id"": ""video_text_fr-erratum"", ""page"": 2}]}]}]}",0.5,0.5,deterministic_plus_qwen14_assist

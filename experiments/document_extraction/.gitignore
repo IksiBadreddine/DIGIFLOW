@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+corpus/generated/
+results/*.json
+results/*.md
+models/
+*.pyc

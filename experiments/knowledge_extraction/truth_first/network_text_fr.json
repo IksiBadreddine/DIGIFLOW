@@ -1,0 +1,58 @@
+{
+  "manufacturers": [
+    "Routelia"
+  ],
+  "products": [
+    {
+      "manufacturer": "Routelia",
+      "name": "RT-100",
+      "reference": "RT-100",
+      "category": "router",
+      "attributes": [
+        {
+          "name": "capacity",
+          "value": 100,
+          "unit": "Gbps",
+          "evidence": [
+            {
+              "fragment_id": "network_text_fr-text",
+              "page": 1
+            }
+          ]
+        },
+        {
+          "name": "enabled",
+          "value": false,
+          "unit": null,
+          "evidence": [
+            {
+              "fragment_id": "network_text_fr-text",
+              "page": 1
+            }
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "fragment_id": "network_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "standards": [
+    {
+      "reference": "IEC 62443",
+      "evidence": [
+        {
+          "fragment_id": "network_text_fr-text",
+          "page": 1
+        }
+      ]
+    }
+  ],
+  "conflicts": [],
+  "warnings": [
+    "voltage absent"
+  ]
+}
