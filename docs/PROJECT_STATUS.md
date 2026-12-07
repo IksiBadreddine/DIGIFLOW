@@ -423,34 +423,52 @@ correction de mapping des colonnes Docling (`Marker`, `Equipment`, `Quantity`, `
 et de coordonnées TOPLEFT a été appliquée après l'échec initial. La persistance des
 candidats et la validation humaine sont livrées dans S2-T05-D3 ci-dessous.
 
-### S2-T05-D3 — Knowledge Review & Publication (2026-11-30)
+### S2-T05-D3 — Knowledge Review & Publication (validation du 2026-12-01)
 
-Le module `backend/app/modules/knowledge_review/` et les migrations additives
-`g3_knowledge_review` / `g4_knowledge_standard_fields` persistent les runs, candidats,
-révisions, preuves, décisions et publications avec provenance document/version/run
-Docling/fragment. Les transitions, corrections avec révision optimiste, conflits,
-rejets motivés, décisions groupées et publications groupées transactionnelles sont
-exposés sous `/api/v1/knowledge-*`.
+La reprise a trouvé `DigiFlow-V1-` propre, avec l'implémentation D3 déjà présente.
+Le travail a été conservé. Le module persiste runs, candidats, révisions, preuves,
+décisions et publications; quinze opérations REST exposent la revue et les lots.
+L'extraction déterministe depuis les fragments est explicite et séparée de l'upload.
 
-La publication est humaine et idempotente : elle refuse l'absence d'approbation, les
-catégories ou attributs non résolus et les contradictions existantes; elle associe les
-preuves aux produits/caractéristiques et peut créer ou retrouver Manufacturer, Product
-ou Standard. `changed_by` reste un libellé non authentifié, limitation documentée.
+La validation a révélé et corrigé le routage des endpoints `bulk`, les conflits et
+avertissements ignorés à l'import API, la levée implicite d'un conflit par une simple
+correction, les collisions de clés d'idempotence, les lignes ORM périmées malgré un
+verrou, l'ordre des verrous de lots, ainsi que les contrôles de provenance, preuves,
+types/unités et organismes normatifs. Les tests vérifient des transactions concurrentes
+réelles et un rollback après écritures, avec annulation des audits correspondants.
 
-Validation réelle : 11 tests d'intégration PostgreSQL/MinIO isolés réussis et scénario
-upload synthétique → worker Docling → fragments → extraction → correction → approbation
-/rejet → publication fabricant/produit → historique/idempotence. Les tests unitaires
-Knowledge Review atteignent **81,31 %** de couverture en `term-missing` avec 14 tests
-unitaires. La suite backend hors intégration a réussi 101 tests, avec 11 désélections. Les 12 contrôles de
-référence, `uv lock --check`, `uv pip check` et `git diff --check` ont été exécutés.
+`g3_knowledge_review` et `g4_knowledge_standard_fields` sont inchangées. La correction
+additive `g5_knowledge_evidence_integrity` protège le fragment de preuve obligatoire
+avec `RESTRICT` et ajoute l'index de référence produit manquant. Cycle Alembic complet
+réussi sur `digiflow_test_s2t05d3_validation`, ensuite supprimée : history, upgrade
+head/current, downgrades vers g4/g3/f2/base avec ré-upgrade à chaque étape. Six tables,
+trois champs normatifs, index et FK ont été vérifiés. La base historique est intacte.
 
-Ruff check et format check passent sur les 9 fichiers S2-T05-D3. Le contrôle global
-des anciens fichiers `backend/tests/test_ingestion.py`, `test_ocr.py`,
-`test_any_files.py` et de migrations antérieures reste non propre pour des erreurs
-préexistantes de format/import et exceptions nues; ces fichiers hors périmètre n'ont
-pas été réécrits.
+Résultats exécutés : **34 tests unitaires Knowledge Review, couverture 88,88 %** avec
+`term-missing` et branches. La suite combinée finale réussit **140 tests : 122 hors
+intégration et 18 intégrations**, dont **8 intégrations Knowledge Review**; couverture
+globale **87,24 %**. Dans ce lot, le module atteint **92,50 %**, et module + routes
+**92,87 %**. Les résultats détaillés sont consignés dans
+[KNOWLEDGE_REVIEW.md](modules/KNOWLEDGE_REVIEW.md). Les tests utilisent `digiflow_test`,
+des schémas jetables et MinIO `digiflow-test-s2t05d3-validation`. Le contrôle SQL final
+confirme head g5, aucun schéma `kr_*` ni base de migration jetable résiduel.
 
-Le cycle Alembic `history`, `upgrade head`, `current`, `downgrade base`, puis nouvel
-`upgrade head` a été exécuté sur `digiflow_test_s2t05d3`, base jetable créée puis
-supprimée. Aucune base historique ni volume Docker n'a été modifié; aucun appel IA
-distant, commit ou push n'a été effectué.
+Démonstration exécutée : PDF synthétique → upload MinIO → worker Docling → fragments
+PostgreSQL → déclenchement REST Knowledge → correction/approbation → publication
+fabricant/produit → historique et rejeu. Les scénarios REST PostgreSQL complémentaires
+couvrent normes, conflits, rejets, lots, rollback et concurrence. Il s'agit de
+FastAPI TestClient avec infrastructures réelles, sans nouvelle démonstration navigateur.
+
+Les **12 contrôles de référence**, `uv lock --check` (191 paquets), `uv pip check`
+(168 paquets) et `git diff --check` passent. Ruff check/format passent sur **97 fichiers**
+du périmètre actif et D3. Ruff global reste non propre : **40 erreurs dans 13 fichiers
+historiques**, et **15 fichiers** à reformater; aucune erreur nouvelle D3 n'est masquée.
+Deux tests OCR Docling ont échoué sous sandbox puis réussi hors sandbox avec les
+modèles locaux; la suite complète a ensuite réussi dans ce même environnement.
+
+Limites : libellés d'intervenant non authentifiés, absence d'UI/contrôle d'accès,
+validation sémantique humaine encore nécessaire, publication normative limitée à
+l'identité Standard, contrats de réouverture/remplacement non exposés par routes dédiées.
+Le prompt initial exhaustif n'était pas disponible; la matrice de preuves couvre la
+demande de reprise et les contrats présents. Aucun appel IA distant, reconstruction
+Docker, commit, push ou travail S2-T06.

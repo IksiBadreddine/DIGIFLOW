@@ -26,6 +26,7 @@ class ExtractionRunCreate(BaseModel):
     configuration: dict[str, Any] = Field(default_factory=dict)
     warnings: list[str] = Field(default_factory=list)
     candidates: list[dict[str, Any]] = Field(default_factory=list)
+    conflicts: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ExtractionTrigger(BaseModel):
@@ -109,6 +110,7 @@ class CandidateOut(BaseModel):
     method: str
     warnings: list[str]
     status: ReviewStatus
+    has_conflict: bool
     fingerprint: str
     revision: int
     correction_reason: str | None

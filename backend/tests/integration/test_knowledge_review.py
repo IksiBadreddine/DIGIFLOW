@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 from fastapi.testclient import TestClient
@@ -28,11 +29,12 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
     from app.core.database import get_db, get_session_factory, reset_database_cache
     from app.infrastructure.storage.minio_adapter import MinioStorage
     from app.main import create_app
-    from app.modules.documents.models import Document, DocumentVersion
+    from app.modules.documents.models import AuditEvent, Document, DocumentVersion
     from app.modules.ingestion.models import DocumentFragment, ExtractionArtifact, ExtractionRun, IngestionJob
     from app.modules.ingestion.worker import IngestionWorker
     from app.modules.knowledge_review.models import KnowledgeCandidate, KnowledgeExtractionRun
     from app.modules.knowledge_review.service import KnowledgeReviewService
+    from app.modules.manufacturers.models import Manufacturer
     from app.modules.products.models import AttributeDefinition, Product, ProductCategory
 
     reset_database_cache()
@@ -52,6 +54,11 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
     version_key = upload.json()["current_version"]["storage_key"]
     db = next(get_db())
     job_ids: list[str] = []
+    suffix = uuid4().hex[:12]
+    category_id = None
+    product_id = None
+    manufacturer_id = None
+    candidate_ids = []
     try:
         queued = client.post("/api/v1/ingestion/jobs", json={"document_version_id": version_id})
         assert queued.status_code == 202, queued.text
@@ -66,12 +73,18 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
         assert result.candidates
 
         review = KnowledgeReviewService(db)
-        persisted = review.trigger_from_ingestion(
-            version_id,
-            runs[-1].id,
-            idempotency_key=f"integration-knowledge-review:{version_id}",
+        triggered = client.post(
+            "/api/v1/knowledge-extraction/runs/trigger",
+            json={
+                "document_version_id": version_id,
+                "source_extraction_run_id": runs[-1].id,
+                "idempotency_key": f"integration-knowledge-review:{version_id}",
+            },
         )
+        assert triggered.status_code == 201, triggered.text
+        persisted = review.get_run(triggered.json()["id"])
         assert persisted.candidate_count == len(result.candidates)
+        candidate_ids = list(db.scalars(select(KnowledgeCandidate.id).where(KnowledgeCandidate.run_id == persisted.id)))
         candidate = db.scalar(
             select(KnowledgeCandidate)
             .where(KnowledgeCandidate.run_id == persisted.id)
@@ -80,9 +93,10 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
         assert candidate.source_fragment_id in {fragment.id for fragment in fragments}
         assert candidate.document_version_id == version_id
 
-        category = ProductCategory(code="switch", name="Switch", domains=["ICT"], status="active")
+        category = ProductCategory(code=f"review_switch_{suffix}", name="Switch", domains=["ICT"], status="active")
         db.add(category)
         db.flush()
+        category_id = category.id
         db.add(
             AttributeDefinition(
                 category_id=category.id, code="capacity", label="Capacity", value_type="integer", unit="W"
@@ -92,8 +106,8 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
         corrected = review.correct(
             candidate.id,
             {
-                "manufacturer_name": "Synthetic Integration Manufacturer",
-                "product_reference": "SYN-REV-001",
+                "manufacturer_name": f"Synthetic Integration Manufacturer {suffix}",
+                "product_reference": f"SYN-REV-{suffix}",
                 "product_name": "Synthetic Integration Product",
                 "category_name": "switch",
                 "category_id": category.id,
@@ -110,6 +124,8 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
         review.decide(candidate.id, "pending_review", reason="ready for validation")
         review.decide(candidate.id, "approved", decided_by="integration-reviewer")
         publication = review.publish(candidate.id)
+        product_id = publication.target_id
+        manufacturer_id = publication.result["manufacturer_id"]
         duplicate = review.publish(candidate.id)
         assert publication.id == duplicate.id
         assert db.scalar(select(Product).where(Product.id == publication.target_id)) is not None
@@ -128,11 +144,21 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
             db.delete(run)
         db.flush()
         # Only remove the product created by this test; no historical rows are touched.
-        db.query(Product).filter(Product.reference == "SYN-REV-001").delete(synchronize_session=False)
-        db.query(AttributeDefinition).filter(AttributeDefinition.code == "capacity").delete(synchronize_session=False)
-        db.query(ProductCategory).filter(ProductCategory.code == "switch").delete(synchronize_session=False)
+        if product_id:
+            db.query(Product).filter_by(id=product_id).delete(synchronize_session=False)
+        if category_id:
+            db.query(AttributeDefinition).filter_by(category_id=category_id).delete(synchronize_session=False)
+            db.query(ProductCategory).filter_by(id=category_id).delete(synchronize_session=False)
+        if manufacturer_id:
+            db.query(Manufacturer).filter_by(id=manufacturer_id).delete(synchronize_session=False)
+        owned_ids = [document_id, version_id, *candidate_ids, *[run.id for run in knowledge_runs]]
+        owned_ids.extend(key for key in [product_id, category_id, manufacturer_id] if key)
+        db.query(AuditEvent).filter(AuditEvent.aggregate_id.in_(owned_ids)).delete(synchronize_session=False)
         runs = db.scalars(select(ExtractionRun).where(ExtractionRun.document_version_id == version_id)).all()
         run_ids = [run.id for run in runs]
+        artifact_keys = list(
+            db.scalars(select(ExtractionArtifact.storage_key).where(ExtractionArtifact.extraction_run_id.in_(run_ids)))
+        )
         if run_ids:
             db.query(DocumentFragment).filter(DocumentFragment.extraction_run_id.in_(run_ids)).delete(
                 synchronize_session=False
@@ -148,3 +174,6 @@ def test_real_ingestion_candidates_review_and_publish_on_isolated_resources():
         db.commit()
         db.close()
         storage.delete(version_key)
+        for key in artifact_keys:
+            storage.delete(key)
+        client.close()

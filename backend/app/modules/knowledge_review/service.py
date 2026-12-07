@@ -6,6 +6,7 @@ import unicodedata
 from datetime import datetime, timezone
 from typing import Any
 
+from pydantic import ValidationError
 from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -13,7 +14,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import ConflictAppError, NotFoundAppError, ValidationAppError
 from app.modules.documents.models import AuditEvent, DocumentVersion
 from app.modules.ingestion.models import DocumentFragment, ExtractionRun
-from app.modules.manufacturers.models import Manufacturer
+from app.modules.manufacturers.models import Manufacturer, ManufacturerAlias
 from app.modules.products.models import (
     AttributeDefinition,
     Product,
@@ -130,18 +131,29 @@ class KnowledgeReviewService:
         existing = self.db.scalar(
             select(KnowledgeExtractionRun).where(KnowledgeExtractionRun.idempotency_key == idempotency_key)
         )
-        if existing:
-            return self._run_out(existing)
         result_data = result if isinstance(result, dict) else {}
         document_id = getattr(result, "document_id", None) or result_data.get("document_id")
         document_version_id = getattr(result, "document_version_id", None) or result_data.get("document_version_id")
+        if existing:
+            if existing.document_id != document_id or existing.document_version_id != document_version_id:
+                raise ConflictAppError("Clé d'idempotence utilisée pour un autre document ou version.")
+            return self._run_out(existing)
         if not document_id or not document_version_id:
             raise ValidationAppError("Le document et sa version sont obligatoires.")
-        if not self.db.get(DocumentVersion, document_version_id):
+        version = self.db.get(DocumentVersion, document_version_id)
+        if not version:
             raise NotFoundAppError("Version documentaire introuvable.")
-        source_run = source_extraction_run_id or getattr(result, "extraction_run_id", None)
-        if source_run and not self.db.get(ExtractionRun, source_run):
-            source_run = None
+        if version.document_id != document_id:
+            raise ValidationAppError("La version ne correspond pas au document.")
+        source_run = (
+            source_extraction_run_id
+            or getattr(result, "extraction_run_id", None)
+            or result_data.get("extraction_run_id")
+        )
+        if source_run:
+            source = self.db.get(ExtractionRun, source_run)
+            if not source or source.document_version_id != document_version_id:
+                raise ValidationAppError("Le run source ne correspond pas à la version.")
         run = KnowledgeExtractionRun(
             document_id=document_id,
             document_version_id=document_version_id,
@@ -150,7 +162,7 @@ class KnowledgeReviewService:
             engine=engine,
             engine_version=engine_version,
             configuration=configuration or {},
-            warnings=list(getattr(result, "warnings", []) or []),
+            warnings=list(getattr(result, "warnings", None) or result_data.get("warnings", [])),
             idempotency_key=idempotency_key,
             completed_at=_now(),
         )
@@ -180,24 +192,39 @@ class KnowledgeReviewService:
                     }
                 )
                 subject = (
-                    f"{data.get('product_reference')}:"
+                    f"{data.get('product_reference') or 'unknown'}:"
                     f"{data.get('attribute_normalized') or data.get('attribute_original')}"
                 )
                 source_run_id = data.get("extraction_run_id") or run.source_extraction_run_id
-                if source_run_id and not self.db.get(ExtractionRun, source_run_id):
-                    source_run_id = None
+                if source_run_id != source_run:
+                    raise ValidationAppError("Le candidat ne correspond pas au run source.")
                 fragment_id = data.get("fragment_id") or evidence.get("fragment_id")
-                if fragment_id and not self.db.get(DocumentFragment, fragment_id):
-                    fragment_id = None
+                if (
+                    data.get("document_id", document_id) != document_id
+                    or data.get("document_version_id", document_version_id) != document_version_id
+                ):
+                    raise ValidationAppError("La provenance du candidat est incohérente.")
+                if fragment_id:
+                    fragment = self.db.get(DocumentFragment, fragment_id)
+                    if (
+                        not fragment
+                        or fragment.document_version_id != document_version_id
+                        or (source_run and fragment.extraction_run_id != source_run)
+                    ):
+                        raise ValidationAppError("Le fragment ne correspond pas à la provenance du candidat.")
                 item = KnowledgeCandidate(
                     run_id=run.id,
                     document_id=data.get("document_id", document_id),
                     document_version_id=data.get("document_version_id", document_version_id),
                     source_extraction_run_id=source_run_id,
                     source_fragment_id=fragment_id,
-                    entity_type="product"
-                    if data.get("product_reference") or data.get("product_name")
-                    else "manufacturer",
+                    entity_type=(
+                        "standard"
+                        if data.get("standard_reference")
+                        else "product"
+                        if data.get("product_reference") or data.get("product_name")
+                        else "manufacturer"
+                    ),
                     standard_reference=data.get("standard_reference"),
                     standard_title=data.get("standard_title"),
                     standard_organization=data.get("standard_organization"),
@@ -220,7 +247,7 @@ class KnowledgeReviewService:
                     evidence_location=evidence.get("position"),
                     method=str(data.get("method", "deterministic")),
                     warnings=list(data.get("warnings", [])),
-                    has_conflict=any(key[0] and subject.startswith(key[0]) for key in conflict_keys),
+                    has_conflict=data.get("status") == "conflict" or any(key[0] == subject for key in conflict_keys),
                     fingerprint=fingerprint,
                 )
                 self.db.add(item)
@@ -255,7 +282,11 @@ class KnowledgeReviewService:
             duplicate = self.db.scalar(
                 select(KnowledgeExtractionRun).where(KnowledgeExtractionRun.idempotency_key == idempotency_key)
             )
-            if duplicate:
+            if (
+                duplicate
+                and duplicate.document_id == document_id
+                and duplicate.document_version_id == document_version_id
+            ):
                 return self._run_out(duplicate)
             raise ConflictAppError("Les propositions d'extraction sont déjà persistées.") from exc
         except Exception:
@@ -347,7 +378,12 @@ class KnowledgeReviewService:
         return self._out(item)
 
     def _get_locked(self, candidate_id: str) -> KnowledgeCandidate:
-        item = self.db.scalar(select(KnowledgeCandidate).where(KnowledgeCandidate.id == candidate_id).with_for_update())
+        item = self.db.scalar(
+            select(KnowledgeCandidate)
+            .where(KnowledgeCandidate.id == candidate_id)
+            .with_for_update()
+            .execution_options(populate_existing=True)
+        )
         if not item:
             raise NotFoundAppError("Proposition introuvable.")
         return item
@@ -360,6 +396,7 @@ class KnowledgeReviewService:
         expected_revision: int,
         reason: str,
         changed_by: str | None = None,
+        resolve_conflict: bool = False,
     ) -> CandidateOut:
         item = self._get_locked(candidate_id)
         if item.revision != expected_revision:
@@ -393,10 +430,18 @@ class KnowledgeReviewService:
         unknown = set(values) - allowed
         if unknown:
             raise ValidationAppError(f"Champs de correction non autorisés: {', '.join(sorted(unknown))}")
+        if not reason.strip() or not values:
+            raise ValidationAppError("Une correction et un motif explicites sont requis.")
+        try:
+            CandidateOut.model_validate({**self._out(item).model_dump(), **values})
+        except ValidationError as exc:
+            raise ValidationAppError("Les valeurs de correction sont invalides.") from exc
+        if resolve_conflict and not item.has_conflict:
+            raise ConflictAppError("La proposition ne présente pas de conflit.")
         previous = self._candidate_payload(item)
         for key, value in values.items():
             setattr(item, key, value)
-        if item.has_conflict:
+        if resolve_conflict:
             item.has_conflict = False
         item.revision += 1
         item.status = ReviewStatus.NEEDS_CORRECTION.value
@@ -416,7 +461,7 @@ class KnowledgeReviewService:
                 candidate_id=item.id,
                 from_status=previous["status"],
                 to_status=item.status,
-                decision="correction",
+                decision="resolve_conflict" if resolve_conflict else "correction",
                 reason=reason,
                 decided_by=changed_by,
                 revision=item.revision,
@@ -443,6 +488,8 @@ class KnowledgeReviewService:
                 select(KnowledgeDecision).where(KnowledgeDecision.idempotency_key == idempotency_key)
             )
             if previous:
+                if previous.candidate_id != candidate_id or previous.to_status != target:
+                    raise ConflictAppError("Clé d'idempotence utilisée pour une autre décision.")
                 return self.get_candidate(candidate_id)
         if expected_revision is not None and expected_revision != item.revision:
             raise ConflictAppError("La proposition a été modifiée depuis sa lecture.")
@@ -464,7 +511,7 @@ class KnowledgeReviewService:
         }
         if target not in allowed.get(item.status, set()):
             raise ConflictAppError(f"Transition interdite: {item.status} -> {target}.")
-        if target == ReviewStatus.REJECTED.value and not reason:
+        if target == ReviewStatus.REJECTED.value and (not reason or not reason.strip()):
             raise ValidationAppError("Un motif est obligatoire pour rejeter une proposition.")
         if target == ReviewStatus.APPROVED.value and item.has_conflict:
             raise ConflictAppError("Le conflit doit être résolu avant approbation.")
@@ -486,17 +533,24 @@ class KnowledgeReviewService:
             )
         )
         self._audit(item.id, f"KNOWLEDGE_CANDIDATE_{target.upper()}", {"reason": reason})
-        self.db.commit()
+        try:
+            self.db.commit()
+        except IntegrityError as exc:
+            self.db.rollback()
+            raise ConflictAppError("La décision concurrente utilise une clé déjà attribuée.") from exc
         self.db.refresh(item)
         return self._out(item)
 
     def bulk_decide(self, candidate_ids: list[str], target: str, **kwargs: Any) -> list[CandidateOut]:
         # A single transaction makes a partially validated batch impossible.
         try:
-            rows = [self._get_locked(candidate_id) for candidate_id in candidate_ids]
+            if not candidate_ids or len(set(candidate_ids)) != len(candidate_ids):
+                raise ValidationAppError("Le lot doit contenir des identifiants uniques.")
+            locked = {key: self._get_locked(key) for key in sorted(candidate_ids)}
+            rows = [locked[key] for key in candidate_ids]
             reason = kwargs.get("reason")
             decided_by = kwargs.get("decided_by")
-            if target == ReviewStatus.REJECTED.value and not reason:
+            if target == ReviewStatus.REJECTED.value and (not reason or not reason.strip()):
                 raise ValidationAppError("Un motif est obligatoire pour rejeter une proposition.")
             transitions = {
                 ReviewStatus.PENDING_REVIEW.value: {
@@ -546,7 +600,14 @@ class KnowledgeReviewService:
             select(KnowledgePublication).where(KnowledgePublication.idempotency_key == publication_key)
         )
         if existing:
+            if existing.candidate_id != candidate_id:
+                raise ConflictAppError("Clé d'idempotence utilisée pour une autre publication.")
             return PublicationOut.model_validate(existing, from_attributes=True)
+        previous_publication = self.db.scalar(
+            select(KnowledgePublication).where(KnowledgePublication.candidate_id == item.id)
+        )
+        if previous_publication:
+            return PublicationOut.model_validate(previous_publication, from_attributes=True)
         if item.status != ReviewStatus.APPROVED.value:
             raise ConflictAppError("Seule une proposition approuvée peut être publiée.")
         try:
@@ -584,7 +645,7 @@ class KnowledgeReviewService:
             existing = self.db.scalar(
                 select(KnowledgePublication).where(KnowledgePublication.idempotency_key == publication_key)
             )
-            if existing:
+            if existing and existing.candidate_id == candidate_id:
                 return PublicationOut.model_validate(existing, from_attributes=True)
             raise ConflictAppError("La publication concurrente a échoué.") from exc
         except Exception:
@@ -594,12 +655,15 @@ class KnowledgeReviewService:
     def bulk_publish(self, candidate_ids: list[str]) -> list[PublicationOut]:
         """Publish an approved batch in one transaction; any unresolved row rolls it back."""
         try:
-            rows = [self._get_locked(candidate_id) for candidate_id in candidate_ids]
+            if not candidate_ids or len(set(candidate_ids)) != len(candidate_ids):
+                raise ValidationAppError("Le lot doit contenir des identifiants uniques.")
+            locked = {key: self._get_locked(key) for key in sorted(candidate_ids)}
+            rows = [locked[key] for key in candidate_ids]
             publications: list[KnowledgePublication] = []
             for item in rows:
                 publication_key = f"candidate:{item.id}:revision:{item.revision}"
                 existing = self.db.scalar(
-                    select(KnowledgePublication).where(KnowledgePublication.idempotency_key == publication_key)
+                    select(KnowledgePublication).where(KnowledgePublication.candidate_id == item.id)
                 )
                 if existing:
                     publications.append(existing)
@@ -633,11 +697,21 @@ class KnowledgeReviewService:
                 )
             self.db.commit()
             return [PublicationOut.model_validate(publication, from_attributes=True) for publication in publications]
+        except IntegrityError as exc:
+            self.db.rollback()
+            raise ConflictAppError("Une publication concurrente contredit le lot.") from exc
         except Exception:
             self.db.rollback()
             raise
 
     def _publish_domain(self, item: KnowledgeCandidate) -> tuple[str, str, dict[str, Any]]:
+        if item.has_conflict:
+            raise ConflictAppError("Le conflit doit être résolu avant publication.")
+        fragment = self.db.get(DocumentFragment, item.source_fragment_id) if item.source_fragment_id else None
+        if not fragment or fragment.document_version_id != item.document_version_id or not item.evidence_quote:
+            raise ValidationAppError("Une preuve documentaire persistante est requise.")
+        if _normalise(item.evidence_quote) not in _normalise(fragment.text or fragment.content):
+            raise ValidationAppError("Le passage justificatif est absent du fragment source.")
         if item.entity_type == "standard" or item.standard_reference:
             from app.modules.standards.models import Standard
 
@@ -647,7 +721,10 @@ class KnowledgeReviewService:
             normalized = _normalise(reference)
             standard = self.db.scalar(select(Standard).where(Standard.normalized_reference == normalized))
             if standard:
-                if item.standard_title and _normalise(standard.title) != _normalise(item.standard_title):
+                if (item.standard_title and _normalise(standard.title) != _normalise(item.standard_title)) or (
+                    item.standard_organization
+                    and _normalise(standard.organization) != _normalise(item.standard_organization)
+                ):
                     raise ConflictAppError("La norme existante contredit la proposition.")
             else:
                 if not item.standard_title or not item.standard_organization:
@@ -674,9 +751,17 @@ class KnowledgeReviewService:
         manufacturer = None
         if item.manufacturer_id:
             manufacturer = self.db.get(Manufacturer, item.manufacturer_id)
+            if not manufacturer:
+                raise ValidationAppError("Fabricant référencé introuvable.")
         elif item.manufacturer_name:
             normalized = _normalise(item.manufacturer_name)
             manufacturer = self.db.scalar(select(Manufacturer).where(Manufacturer.normalized_name == normalized))
+            if not manufacturer:
+                alias = self.db.scalar(
+                    select(ManufacturerAlias).where(ManufacturerAlias.normalized_alias == normalized)
+                )
+                if alias:
+                    manufacturer = self.db.get(Manufacturer, alias.manufacturer_id)
         if not manufacturer and item.manufacturer_name:
             manufacturer = Manufacturer(
                 name=item.manufacturer_name,
@@ -707,6 +792,8 @@ class KnowledgeReviewService:
             )
         )
         if product:
+            if item.category_id and product.category_id != item.category_id:
+                raise ConflictAppError("La catégorie contredit le produit existant.")
             if item.product_name and _normalise(product.name) != _normalise(item.product_name):
                 raise ConflictAppError("Le produit existant contredit la proposition.")
         else:
@@ -720,7 +807,7 @@ class KnowledgeReviewService:
                         )
                     )
                 )
-            if item.category_name and not category_id:
+            if not category_id or not self.db.get(ProductCategory, category_id):
                 raise ValidationAppError("Catégorie non résolue; le produit n'a pas été publié.")
             product = Product(
                 manufacturer_id=manufacturer.id,
@@ -770,6 +857,15 @@ class KnowledgeReviewService:
             )
             if not definition:
                 raise ValidationAppError("Définition d'attribut non résolue; aucune caractéristique n'a été publiée.")
+            from app.modules.products.schemas import SpecificationValue
+            from app.modules.products.service import ProductService
+
+            value, unit = ProductService(self.db)._validate_value(
+                definition,
+                SpecificationValue(
+                    value=item.value_normalized, unknown=item.value_normalized is None, unit=item.unit_normalized
+                ),
+            )
             existing_specification = (
                 self.db.scalar(
                     select(ProductSpecification).where(
@@ -780,31 +876,30 @@ class KnowledgeReviewService:
                 if definition
                 else None
             )
-            if existing_specification and item.value_normalized is not None:
-                if existing_specification.value_json != item.value_normalized or (
-                    item.unit_normalized and existing_specification.unit != item.unit_normalized
-                ):
+            if existing_specification:
+                if existing_specification.value_json != value or existing_specification.unit != unit:
                     raise ConflictAppError("La caractéristique existante contredit la proposition.")
             if definition and not existing_specification:
                 specification = ProductSpecification(
                     product_id=product.id,
                     attribute_definition_id=definition.id,
-                    value_json=item.value_normalized,
+                    value_json=value,
                     is_unknown=item.value_normalized is None,
-                    unit=item.unit_normalized,
+                    unit=unit,
                 )
                 self.db.add(specification)
                 self.db.flush()
-                if item.evidence_quote:
-                    self.db.add(
-                        SpecificationEvidence(
-                            specification_id=specification.id,
-                            document_version_id=item.document_version_id,
-                            page_number=item.page,
-                            location=json.dumps(item.evidence_location or {}, sort_keys=True) or None,
-                            excerpt=item.evidence_quote,
-                        )
+                existing_specification = specification
+            if item.evidence_quote:
+                self.db.add(
+                    SpecificationEvidence(
+                        specification_id=existing_specification.id,
+                        document_version_id=item.document_version_id,
+                        page_number=item.page,
+                        location=json.dumps(item.evidence_location or {}, sort_keys=True) or None,
+                        excerpt=item.evidence_quote,
                     )
+                )
         return "product", product.id, {"manufacturer_id": manufacturer.id, "product_id": product.id}
 
     def history(self, candidate_id: str) -> HistoryOut:

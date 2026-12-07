@@ -81,10 +81,23 @@ Un mécanisme minimal d'accès peut donc devoir être livré plus tôt selon l'e
 
 ## S2-T05-D3 — Revue et publication des connaissances
 
-Cette étape est implémentée avec runs, candidats, preuves, révisions, décisions et
-publications transactionnelles. Le déclenchement depuis l'ingestion est explicite,
-idempotent et séparé de l'upload. Les opérations non résolues restent bloquées et
-S2-T06 n'est pas commencée.
+Étape implémentée et validation reprise le 1er décembre 2026, sans redémarrage de
+l'implémentation. Runs, candidats, preuves, révisions, décisions et publications
+transactionnelles sont présents. Le déclenchement depuis l'ingestion est explicite,
+idempotent et séparé de l'upload. Les opérations non résolues restent bloquées.
+
+La validation couvre conflits, identité normative, publications groupées, concurrence
+PostgreSQL et rollback, avec **34 tests unitaires / 88,88 %** de couverture du module.
+La suite finale réussit **140 tests**, dont **18 intégrations**. Les migrations g3/g4
+sont préservées et g5 corrige l'intégrité des preuves. Le rapport
+[Knowledge Review](modules/KNOWLEDGE_REVIEW.md) détaille les suites exécutées, la
+matrice de critères et les limites. Ruff du périmètre actif passe; les défauts Ruff
+historiques restent consignés, sans qualification production.
+
+**S2-T06 n'est pas commencée.** L'authentification des intervenants, l'interface de
+revue, la validation sémantique des preuves et l'extension des publications normatives
+restent à planifier explicitement. Le texte historique de proposition Sprint 1
+ci-dessous ne constitue pas une nouvelle mission.
 
 ## Prochaine tâche proposée : Sprint 1
 

@@ -120,7 +120,7 @@ class KnowledgeCandidateEvidence(DocumentBase):
     document_version_id: Mapped[str] = mapped_column(
         ForeignKey("document_versions.id", ondelete="CASCADE"), nullable=False
     )
-    fragment_id: Mapped[str] = mapped_column(ForeignKey("document_fragments.id", ondelete="SET NULL"), nullable=False)
+    fragment_id: Mapped[str] = mapped_column(ForeignKey("document_fragments.id", ondelete="RESTRICT"), nullable=False)
     page: Mapped[int | None] = mapped_column(Integer)
     location_key: Mapped[str] = mapped_column(String(255), nullable=False, default="")
     location: Mapped[dict | None] = mapped_column(JSON)

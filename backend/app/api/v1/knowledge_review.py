@@ -76,6 +76,25 @@ def list_candidates(
     )
 
 
+@router.post("/knowledge-candidates/bulk/approve", response_model=list[CandidateOut])
+def bulk_approve(data: BulkDecisionRequest, svc: KnowledgeReviewService = Depends(service)):
+    return svc.bulk_decide(
+        data.candidate_ids, ReviewStatus.APPROVED.value, reason=data.reason, decided_by=data.decided_by
+    )
+
+
+@router.post("/knowledge-candidates/bulk/reject", response_model=list[CandidateOut])
+def bulk_reject(data: BulkDecisionRequest, svc: KnowledgeReviewService = Depends(service)):
+    return svc.bulk_decide(
+        data.candidate_ids, ReviewStatus.REJECTED.value, reason=data.reason, decided_by=data.decided_by
+    )
+
+
+@router.post("/knowledge-candidates/bulk/publish", response_model=list[PublicationOut])
+def bulk_publish(data: BulkDecisionRequest, svc: KnowledgeReviewService = Depends(service)):
+    return svc.bulk_publish(data.candidate_ids)
+
+
 @router.get("/knowledge-candidates/{candidate_id}", response_model=CandidateOut)
 def get_candidate(candidate_id: str, svc: KnowledgeReviewService = Depends(service)):
     return svc.get_candidate(candidate_id)
@@ -133,35 +152,14 @@ def request_correction(candidate_id: str, data: DecisionRequest, svc: KnowledgeR
 
 @router.post("/knowledge-candidates/{candidate_id}/resolve-conflict", response_model=CandidateOut)
 def resolve_conflict(candidate_id: str, data: CandidateCorrection, svc: KnowledgeReviewService = Depends(service)):
-    svc.correct(
+    return svc.correct(
         candidate_id,
         data.values,
         expected_revision=data.expected_revision,
         reason=data.reason,
         changed_by=data.changed_by,
+        resolve_conflict=True,
     )
-    return svc.decide(
-        candidate_id, ReviewStatus.PENDING_REVIEW.value, reason="conflict resolved", decided_by=data.changed_by
-    )
-
-
-@router.post("/knowledge-candidates/bulk/approve", response_model=list[CandidateOut])
-def bulk_approve(data: BulkDecisionRequest, svc: KnowledgeReviewService = Depends(service)):
-    return svc.bulk_decide(
-        data.candidate_ids, ReviewStatus.APPROVED.value, reason=data.reason, decided_by=data.decided_by
-    )
-
-
-@router.post("/knowledge-candidates/bulk/reject", response_model=list[CandidateOut])
-def bulk_reject(data: BulkDecisionRequest, svc: KnowledgeReviewService = Depends(service)):
-    return svc.bulk_decide(
-        data.candidate_ids, ReviewStatus.REJECTED.value, reason=data.reason, decided_by=data.decided_by
-    )
-
-
-@router.post("/knowledge-candidates/bulk/publish", response_model=list[PublicationOut])
-def bulk_publish(data: BulkDecisionRequest, svc: KnowledgeReviewService = Depends(service)):
-    return svc.bulk_publish(data.candidate_ids)
 
 
 @router.post("/knowledge-candidates/{candidate_id}/publish", response_model=PublicationOut)
